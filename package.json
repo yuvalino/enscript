@@ -29,6 +29,17 @@
                     ".cproj"
                 ],
                 "configuration": "./language-configuration.json"
+            },
+            {
+                "id": "dayzcpp",
+                "aliases": [
+                    "DayZ Config Cpp",
+                    "dayzcpp"
+                ],
+                "filenames": [
+                    "config.cpp"
+                ],
+                "configuration": "./language-configuration-dayzcpp.json"
             }
         ],
         "grammars": [
@@ -36,6 +47,11 @@
                 "language": "enscript",
                 "scopeName": "source.enscript",
                 "path": "./syntaxes/enscript.tmLanguage.json"
+            },
+            {
+                "language": "dayzcpp",
+                "scopeName": "source.dayzcpp",
+                "path": "./syntaxes/dayzcpp.tmLanguage.json"
             }
         ],
         "commands": [
@@ -46,6 +62,10 @@
             {
                 "command": "enscript.dumpDiagnostics",
                 "title": "Enscript: Dump Diagnostics"
+            },
+            {
+                "command": "enscript.checkWorkspace",
+                "title": "Enscript: Check All Workspace Files"
             }
         ],
         "configuration": {
@@ -53,8 +73,16 @@
             "properties": {
                 "enscript.includePaths": {
                     "type": "array",
-                    "default": [],
+                    "default": ["P:\\scripts"],
                     "description": "List of paths to index for base game data (e.g. P:\\scripts\\ folder)",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "enscript.preprocessorDefines": {
+                    "type": "array",
+                    "default": [],
+                    "description": "List of preprocessor symbols to treat as defined. When set, #ifdef blocks for these symbols will be processed instead of skipped (e.g. [\"ENF_DONE\"] to include proto declarations guarded by #ifdef ENF_DONE).",
                     "items": {
                         "type": "string"
                     }
@@ -81,6 +109,7 @@
         "@types/jest": "^29.5.14",
         "@types/node": "^22.15.18",
         "@types/vscode": "^1.90.0",
+        "@vscode/vsce": "^3.7.1",
         "jest": "^29.7.0",
         "rimraf": "^5.0.5",
         "ts-jest": "^29.3.4",
